@@ -1,0 +1,9 @@
+logging:
+  level:
+    root: INFO
+    com.creditsamadhaan.emi: INFO
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
