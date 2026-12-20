@@ -75,7 +75,7 @@ Open http://localhost:5173. The Vite development server proxies `/api` to `http:
 
 ### Environment
 
-Copy `frontend/.env.example` to `frontend/.env.local` only when overriding the frontend API base path. The default is `/api`. For another origin set `VITE_API_BASE_URL` (browser accessible); Vite’s server proxy target can be set with `VITE_API_PROXY_TARGET`. The backend accepts one frontend origin using `FRONTEND_ORIGIN` (default `http://localhost:5173`) and can change its port with `SERVER_PORT`.
+Copy `frontend/.env.example` to `frontend/.env.local` only when overriding the frontend API base path. The default is `/api`. For another origin set `VITE_API_BASE_URL` (browser accessible); Vite’s server proxy target can be set with `VITE_API_PROXY_TARGET`. The backend accepts one frontend origin using `FRONTEND_ORIGIN` (default `http://localhost:5173`). It uses Render’s `PORT` when supplied, then `SERVER_PORT`, then `8080`.
 
 ## API
 
@@ -132,7 +132,9 @@ The UI is exposed on port 5173 and the API on port 8080. The frontend container 
 
 ## Production build and deployment
 
-Build the frontend with `npm run build`; the static output is `frontend/dist`. Build the API with `mvn package`; the executable jar is in `backend/target`. A deployment environment must serve the frontend and route `/api` to the backend, configure the allowed frontend origin and port, and expose only the intended health path. No hosting provider or deployment URL is configured by this project.
+Build the frontend with `npm run build`; the static output is `frontend/dist`. Build the API with `mvn package`; the executable jar is in `backend/target`.
+
+The expected deployment targets are Render (Docker service rooted at `backend`, health check `/actuator/health`) and Netlify (base directory `frontend`, build command `npm run build`, publish directory `dist`). `frontend/netlify.toml` routes same-origin `/api/*` requests to the Render API. Keep `VITE_API_BASE_URL` unset or set to `/api` in Netlify so browser requests use those redirects. Platform dashboard settings and deployment state must be checked in Render and Netlify; this repository does not claim that a deployment has succeeded.
 
 ## Screenshots
 
