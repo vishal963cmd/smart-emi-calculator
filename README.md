@@ -134,7 +134,7 @@ The UI is exposed on port 5173 and the API on port 8080. The frontend container 
 
 Build the frontend with `npm run build`; the static output is `frontend/dist`. Build the API with `mvn package`; the executable jar is in `backend/target`.
 
-The expected deployment targets are Render (Docker service rooted at `backend`, health check `/actuator/health`) and Netlify (base directory `frontend`, build command `npm run build`, publish directory `dist`). `frontend/netlify.toml` routes same-origin `/api/*` requests to the Render API. Keep `VITE_API_BASE_URL` unset or set to `/api` in Netlify so browser requests use those redirects. Platform dashboard settings and deployment state must be checked in Render and Netlify; this repository does not claim that a deployment has succeeded.
+The expected deployment targets are Render (Docker service rooted at `backend`, health check `/actuator/health`) and the existing Vercel frontend project (root directory `frontend`, build command `npm run build`, output directory `dist`). `frontend/vercel.json` routes same-origin `/api/*` requests to the Render API and provides the SPA fallback. Keep `VITE_API_BASE_URL` unset or set to `/api` in Vercel so browser requests use those rewrites. Platform dashboard environment variables and deployment state must be checked in Render and Vercel; this repository does not claim that a deployment has succeeded.
 
 ## Screenshots
 

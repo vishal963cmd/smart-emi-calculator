@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/actuator/:path*",
+      "destination": "https://smart-emi-calculator.onrender.com/actuator/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://smart-emi-calculator.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
