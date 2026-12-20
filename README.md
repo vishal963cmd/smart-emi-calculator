@@ -75,7 +75,7 @@ Open http://localhost:5173. The Vite development server proxies `/api` to `http:
 
 ### Environment
 
-Copy `frontend/.env.example` to `frontend/.env.local` only when overriding the frontend API base path. The default is `/api`. For another origin set `VITE_API_BASE_URL` (browser accessible); Vite’s server proxy target can be set with `VITE_API_PROXY_TARGET`. The backend accepts one frontend origin using `FRONTEND_ORIGIN` (default `http://localhost:5173`). It uses Render’s `PORT` when supplied, then `SERVER_PORT`, then `8080`.
+Copy `frontend/.env.example` to `frontend/.env.local` only when overriding the frontend API base path during development. Production builds always use the same-origin `/api` path so Vercel can apply the API rewrites. Vite’s development proxy target can be set with `VITE_API_PROXY_TARGET`. The backend accepts one frontend origin using `FRONTEND_ORIGIN` (default `http://localhost:5173`). It uses Render’s `PORT` when supplied, then `SERVER_PORT`, then `8080`.
 
 ## API
 
@@ -134,7 +134,7 @@ The UI is exposed on port 5173 and the API on port 8080. The frontend container 
 
 Build the frontend with `npm run build`; the static output is `frontend/dist`. Build the API with `mvn package`; the executable jar is in `backend/target`.
 
-The expected deployment targets are Render (Docker service rooted at `backend`, health check `/actuator/health`) and the existing Vercel frontend project (root directory `frontend`, build command `npm run build`, output directory `dist`). `frontend/vercel.json` routes same-origin `/api/*` requests to the Render API and provides the SPA fallback. Keep `VITE_API_BASE_URL` unset or set to `/api` in Vercel so browser requests use those rewrites. Platform dashboard environment variables and deployment state must be checked in Render and Vercel; this repository does not claim that a deployment has succeeded.
+The expected deployment targets are Render (Docker service rooted at `backend`, health check `/actuator/health`) and the existing Vercel frontend project (root directory `frontend`, build command `npm run build`, output directory `dist`). `frontend/vercel.json` routes same-origin `/api/*` requests to the Render API and provides the SPA fallback. Production code always uses `/api`, even if a stale `VITE_API_BASE_URL` value exists in Vercel settings. Platform dashboard environment variables and deployment state must be checked in Render and Vercel; this repository does not claim that a deployment has succeeded.
 
 ## Screenshots
 
